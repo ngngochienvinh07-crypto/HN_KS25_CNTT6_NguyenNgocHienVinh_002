@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let list = [
+            { id: 1, name: `phim1`, time: `11:00`, price: 10000 },
+            { id: 2, name: `phim2`, time: `12:00`, price: 20000 },
+            { id: 3, name: `phim3`, time: `13:00`, price: 30000 },
+            { id: 4, name: `phim4`, time: `14:00`, price: 40000 },
+            { id: 5, name: `phim5`, time: `15:00`, price: 50000 },
+            { id: 6, name: `phim6`, time: `16:00`, price: 60000 }
+        ]
+
+        // c1
+        function filmList() {
+            console.table(list);
+        }
+        // c2
+        function pushFilm() {
+            let add = (films) => {
+                let id = +prompt("Thêm id phim:");
+                let name = prompt("Thêm tên phim:");
+                let time = prompt("Thêm thời gian chiếu (hh:mm):");
+                let price = +prompt("Thêm giá vé:");
+            
+            let addFilm = {id: id, name: name, time: time, price: price}
+            list.push(addFilm);
+            console.table(list);
+            }
+        }
+        // c3
+        function removeFilm() {
+            let nameRemove = prompt("Nhập tên phim muốn xóa:");
+            let original = list.length;
+                list = list.filter((film) => film.name !== nameRemove);
+            if (list.length < original) {
+                console.log("Xóa thành công");
+                console.table(list);
+            } else {
+                console.log("Xóa thất bại");
+            }
+        }
+        // c4
+        function updateFilm() {
+            let nameUpdate = prompt("Nhập tên phim muốn cập nhật:");
+        }
+        // c5
+        function searchFilm() {
+            let search = prompt("Nhập tên phim cần tìm:");
+            if (!search) {
+                console.log("Phim không tồn tại");
+            } else {
+                console.log(`Phim tìm thấy: ${name}, Thời gian chiếu: ${time}, Giá vé: ${price}`);
+            }
+        }
+        // c6
+        function filterByTime() {
+            console.log();
+        }
+        // c7
+        function totalPrice() {
+            let sum = list.reduce((price) => price += price, 0);
+            console.log(sum);
+        }
+        // c8
+        function sortByPrice() {
+            let sort = list.sort((a, b) => b.price - a.price);
+            console.table(sort);
+        }
+        // c9
+        function searchByPriceRange() {
+            let min = +prompt("Nhập giá thấp nhất trong khoảng:")
+            let max = +prompt("Nhập giá cao nhất trong khoảng:")
+            if (min > max) {
+                console.log("Khoảng không hợp lệ!");
+            } else {
+                
+            }
+        }
+
+        let choice;
+        do {
+            choice = +prompt(
+                `============= MENU =============
+                1. Danh sách phim
+                2. Thêm phim
+                3. Xóa phim
+                4. Cập nhật phim
+                5. Tìm phim
+                6. Lọc phim theo thời gian chiếu
+                7. Tính tổng tiền cho vé phim
+                8. Sắp xếp phim theo giá (GIẢM DẦN)
+                9. Tìm kiếm phim theo khoảng giá
+                0. Thoát.
+            `);
+
+            switch (choice) {
+                case 1: filmList(list); break;
+                case 2: pushFilm(list); break;
+                case 3: removeFilm(list); break;
+                case 4: updateFilm(list); break;
+                case 5: searchFilm(list); break;
+                case 6: filterByTime(list); break;
+                case 7: totalPrice(list); break;
+                case 8: sortByPrice(list); break;
+                case 9: searchByPriceRange(list); break;
+                case 0:
+                    console.log("Thoát.");
+                    break;
+                default:
+                    console.log("Lựa chọn không hợp lệ!");
+                    break;
+            }
+        } while (choice !== 0);
+    </script>
+</body>
+
+</html>
